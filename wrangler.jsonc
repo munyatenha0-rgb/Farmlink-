@@ -1,0 +1,35 @@
+{
+  "name": "farmlink",
+  "main": "backend/worker.js",
+  "compatibility_date": "2025-09-01",
+
+  // The website (everything in /public) and the API (/api/*) are served from one address.
+  "build": { "command": "node backend/scripts/build.mjs", "watch_dir": "frontend" },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
+    "not_found_handling": "404-page"
+  },
+
+  // Replace the id below with the one printed by:  npx wrangler d1 create farmlink
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "farmlink",
+      "database_id": "REPLACE_WITH_YOUR_DATABASE_ID",
+      // Changes to the database after the first setup live here as numbered files, applied in order and never twice.
+      "migrations_dir": "backend/migrations"
+    }
+  ],
+
+  "vars": {
+    // Paste your Google OAuth "Web application" client ID here to switch on Sign in with Google.
+    // Leave it empty and the Google buttons are simply hidden.
+    "GOOGLE_CLIENT_ID": "",
+    // Password hashing strength (100000 is the most Cloudflare Workers allow).
+    "PBKDF2_ITERATIONS": "100000",
+    // FarmLink's share of each farm's product total, in percent. Your own business decision: change it before you launch.
+    "PLATFORM_FEE_PERCENT": "5"
+  }
+}

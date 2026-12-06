@@ -1,0 +1,23 @@
+{
+  "name": "farmlink",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "FarmLink: farmers set up their own shops and sell direct to buyers. Cloudflare Worker + D1.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "db:init:local": "wrangler d1 execute farmlink --local --file=backend/schema.sql && wrangler d1 migrations apply farmlink --local",
+    "db:init:remote": "wrangler d1 execute farmlink --remote --file=backend/schema.sql && wrangler d1 migrations apply farmlink --remote",
+    "db:migrate:local": "wrangler d1 migrations apply farmlink --local",
+    "db:migrate:remote": "wrangler d1 migrations apply farmlink --remote",
+    "db:seed:local": "wrangler d1 execute farmlink --local --file=backend/seed-demo.sql",
+    "db:seed:remote": "wrangler d1 execute farmlink --remote --file=backend/seed-demo.sql",
+    "deploy": "wrangler deploy",
+    "test": "node --test backend/tests/*.test.mjs",
+    "build": "node backend/scripts/build.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0",
+    "esbuild": "^0.25.0"
+  }
+}

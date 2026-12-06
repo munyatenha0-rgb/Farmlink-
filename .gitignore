@@ -1,0 +1,8 @@
+# secrets and local-only files: never commit these
+.dev.vars
+.env
+node_modules/
+dist/
+.wrangler/
+.DS_Store
+*.log
